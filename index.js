@@ -6,11 +6,14 @@ app.use(express.json());
 
 const PORT = process.env.PORT || 10000;
 const TELEGRAM_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-const OPENAI_KEY = process.env.OPENAI_API_KEY;
-const MODEL = process.env.OPENAI_MODEL || "gpt-4o-mini";
+const GROQ_KEY = process.env.GROQ_API_KEY;
+const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
 
-const openai = OPENAI_KEY
-  ? new OpenAI({ apiKey: OPENAI_KEY })
+const openai = GROQ_KEY
+  ? new OpenAI({
+      apiKey: GROQ_KEY,
+      baseURL: "https://api.groq.com/openai/v1"
+    })
   : null;
 
 const telegram = TELEGRAM_TOKEN
