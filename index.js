@@ -1,3 +1,4 @@
+
 const express = require("express");
 const OpenAI = require("openai");
 
@@ -9,7 +10,7 @@ const TELEGRAM_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const GROQ_KEY = process.env.GROQ_API_KEY;
 const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
 
-const openai = GROQ_KEY
+const ai = GROQ_KEY
   ? new OpenAI({
       apiKey: GROQ_KEY,
       baseURL: "https://api.groq.com/openai/v1"
@@ -28,6 +29,82 @@ Answer general knowledge questions clearly and simply.
 Be friendly, patient and helpful.
 `;
 
+const MENU = {
+  inline_keyboard: [
+    [{ text: "🤖 ስለ AI ተማር", callback_data: "learn_ai" }],
+    [{ text: "🧠 ChatGPT & Prompt", callback_data: "prompt" }],
+    [{ text: "🎨 AI ምስል ፍጠር", callback_data: "image" }],
+    [{ text: "🎬 AI ቪዲዮ ፍጠር", callback_data: "video" }],
+    [{ text: "🌍 አጠቃላይ እውቀት", callback_data: "knowledge" }],
+    [{ text: "💬 ነፃ ውይይት", callback_data: "chat" }]
+  ]
+};
+
+const TOPICS = {
+  learn_ai: "በቀላሉ AI (Artificial Intelligence) ምን እንደሆነ አስተምረኝ። ምሳሌዎችንም ጨምር።",
+  prompt: "ChatGPT እና prompt engineering ምን እንደሆኑ አስተምረኝ። ጥሩ prompt ምሳሌ ስጠኝ።",
+  image: "በAI ምስል እንዴት እንደሚፈጠር አስረዳኝ፤ ጥሩ image prompt ምሳሌ ስጠኝ።",
+  video: "በAI ቪዲዮ እንዴት እንደሚፈጠር አስረዳኝ፤ የቪዲዮ prompt ምሳሌ ስጠኝ።",
+  knowledge: "አጠቃላይ እውቀት ለመማር እርዳኝ።",
+  chat: "እንደ AI ረዳት በነፃ እንድንወያይ እርዳኝ።"
+};
+
+async function telegramCall(method, body) {
+  const response = await fetch(`${telegram}/${method}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || !data.ok) {
+    throw new Error(data.description || "Telegram API error");
+  }
+
+  return data;
+}
+
+async function sendText(chatId, text, replyMarkup) {
+  const chunks =
+    String(text || "Please try again.")
+      .match(/[\s\S]{1,4000}/g) || [];
+
+  for (let i = 0; i < chunks.length; i++) {
+    const body = {
+      chat_id: chatId,
+      text: chunks[i]
+    };
+
+    if (replyMarkup && i === chunks.length - 1) {
+      body.reply_markup = replyMarkup;
+    }
+
+    await telegramCall("sendMessage", body);
+  }
+}
+
+async function askAI(chatId, userText) {
+  if (!ai || !telegram) {
+    throw new Error("Missing API configuration");
+  }
+
+  const result = await ai.chat.completions.create({
+    model: MODEL,
+    messages: [
+      { role: "system", content: SYSTEM_PROMPT },
+      { role: "user", content: userText }
+    ],
+    max_tokens: 900
+  });
+
+  const answer =
+    result.choices?.[0]?.message?.content ||
+    "ይቅርታ፣ መልስ ማዘጋጀት አልቻልኩም።";
+
+  await sendText(chatId, answer, MENU);
+}
+
 app.get("/", (req, res) => {
   res.send("Lucky AI Bot is running!");
 });
@@ -39,75 +116,104 @@ app.get("/healthz", (req, res) => {
 app.post("/telegram-webhook", async (req, res) => {
   res.sendStatus(200);
 
-  const message = req.body.message;
-  if (!message || !message.text) return;
-
-  const chatId = message.chat.id;
-  const userText = message.text;
-
   try {
-    if (!openai || !telegram) {
-      throw new Error("Missing API configuration");
-    }
+    const update = req.body;
 
-    const result = await openai.chat.completions.create({
-      model: MODEL,
-      messages: [
-        { role: "system", content: SYSTEM_PROMPT },
-        { role: "user", content: userText }
-      ],
-      max_tokens: 900
-    });
+    // Inline keyboard button handling
+    if (update.callback_query) {
+      const callback = update.callback_query;
+      const chatId = callback.message?.chat?.id;
+      const choice = callback.data;
 
-    const answer =
-      result.choices[0].message.content ||
-      "Please try again.";
-
-    const chunks = answer.match(/[\s\S]{1,4000}/g) || [];
-
-    for (const chunk of chunks) {
-      await fetch(`${telegram}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: chunk
-        })
+      await telegramCall("answerCallbackQuery", {
+        callback_query_id: callback.id
       });
+
+      if (!chatId) return;
+
+      if (choice === "menu") {
+        await sendText(
+          chatId,
+          "🏠 ዋና ምናሌ፦ ከታች ያለውን ይምረጡ።",
+          MENU
+        );
+        return;
+      }
+
+      if (TOPICS[choice]) {
+        await askAI(chatId, TOPICS[choice]);
+      }
+
+      return;
     }
+
+    // Normal Telegram messages
+    const message = req.body.message;
+
+    if (!message || !message.text) return;
+
+    const chatId = message.chat.id;
+    const userText = message.text.trim();
+
+    if (
+      userText === "/start" ||
+      userText === "/menu" ||
+      userText === "/help"
+    ) {
+      await sendText(
+        chatId,
+        "ሰላም! 👋 እኔ Lucky AI Bot ነኝ።\n\nከታች ካሉት ምርጫዎች አንዱን ይጫኑ፣ ወይም ጥያቄዎን በቀጥታ ይጻፉ።",
+        MENU
+      );
+      return;
+    }
+
+    await askAI(chatId, userText);
 
   } catch (error) {
-    console.error(error);
+    console.error("Webhook error:", error);
 
-    if (telegram) {
-      await fetch(`${telegram}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: "ይቅርታ፣ ችግር ተፈጥሯል። እንደገና ይሞክሩ።"
-        })
-      });
+    try {
+      const chatId =
+        req.body.message?.chat?.id ||
+        req.body.callback_query?.message?.chat?.id;
+
+      if (chatId && telegram) {
+        await sendText(
+          chatId,
+          "ይቅርታ፣ ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
+          MENU
+        );
+      }
+    } catch (sendError) {
+      console.error("Telegram reply error:", sendError);
     }
   }
 });
 
 async function setupWebhook() {
-  if (!telegram || !process.env.RENDER_EXTERNAL_URL) return;
+  if (!telegram || !process.env.RENDER_EXTERNAL_URL) {
+    console.log("Webhook setup skipped");
+    return;
+  }
 
   const url =
     process.env.RENDER_EXTERNAL_URL + "/telegram-webhook";
 
-  const response = await fetch(`${telegram}/setWebhook`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ url })
+  const result = await telegramCall("setWebhook", {
+    url,
+    allowed_updates: ["message", "callback_query"]
   });
 
-  console.log("Webhook:", await response.text());
+  console.log("Webhook configured:", result.ok);
 }
 
 app.listen(PORT, async () => {
   console.log("Lucky AI Bot started on port", PORT);
-  await setupWebhook();
+
+  try {
+    await setupWebhook();
+  } catch (error) {
+    console.error("Webhook setup failed:", error);
+  }
 });
