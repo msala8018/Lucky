@@ -31,7 +31,7 @@ Be friendly, patient and helpful.
 
 const MENU = {
   inline_keyboard: [
-    [{ text: "🎆✨ Happy New Year 2027", callback_data: "new_year" }],
+    [{ text: "🎇💛✨ 𝐇𝐀𝐏𝐏𝐘 𝐍𝐄𝐖 𝐘𝐄𝐀𝐑 𝟐𝟎𝟐𝟕 ✨💛🎆", callback_data: "new_year" }],
 [{ text: "🤖 ስለ AI ተማር", callback_data: "learn_ai" }],
     [{ text: "🧠 ChatGPT & Prompt", callback_data: "prompt" }],
     [{ text: "🎨 AI ምስል ፍጠር", callback_data: "image" }],
@@ -135,7 +135,7 @@ app.post("/telegram-webhook", async (req, res) => {
       if (choice === "new_year") {
         await sendText(
           chatId,
-          "🎆✨ HAPPY NEW YEAR 2027! ✨🎆\\n\\nWishing you and your family a year filled with happiness, good health, peace, golden opportunities, and great success.\\n\\n💛 Thank you for being with Lucky AI Bot. May 2027 be your best year yet! 🥂",
+          "🎇✨💛 𝐇𝐀𝐏𝐏𝐘 𝐍𝐄𝐖 𝐘𝐄𝐀𝐑 𝟐𝟎𝟐𝟕! 💛✨🎆\n\n🎉 Wishing you and your family happiness, good health, peace, golden opportunities, and great success.\n\n💛 Thank you for being with Lucky AI Bot. May 2027 be your brightest year yet! 🥂🎇",
           MENU
         );
         return;
