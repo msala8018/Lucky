@@ -31,7 +31,8 @@ Be friendly, patient and helpful.
 
 const MENU = {
   inline_keyboard: [
-    [{ text: "🤖 ስለ AI ተማር", callback_data: "learn_ai" }],
+    [{ text: "🎆✨ Happy New Year 2027", callback_data: "new_year" }],
+[{ text: "🤖 ስለ AI ተማር", callback_data: "learn_ai" }],
     [{ text: "🧠 ChatGPT & Prompt", callback_data: "prompt" }],
     [{ text: "🎨 AI ምስል ፍጠር", callback_data: "image" }],
     [{ text: "🎬 AI ቪዲዮ ፍጠር", callback_data: "video" }],
@@ -130,6 +131,15 @@ app.post("/telegram-webhook", async (req, res) => {
       });
 
       if (!chatId) return;
+
+      if (choice === "new_year") {
+        await sendText(
+          chatId,
+          "🎆✨ መልካም አዲስ ዓመት 2027! ✨🎆\\n\\nይህ አዲስ ዓመት የደስታ፣ የጤና፣ የሰላም፣ የወርቃማ እድሎችና የስኬት ዓመት ይሁንላችሁ።\\n\\n💛 Lucky AI Bot ከእናንተ ጋር ነው! Happy New Year 2027! 🥂",
+          MENU
+        );
+        return;
+      }
 
       if (choice === "menu") {
         await sendText(
