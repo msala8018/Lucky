@@ -60,6 +60,54 @@ section{padding:clamp(28px,5vh,65px) 0;scroll-margin-top:80px;min-height:calc(10
 .contact-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer{padding:28px 0;color:#8998b5;font-size:.9rem;border-top:1px solid #26334d;margin-top:45px}
 .newyear{margin:28px 0 10px;padding:30px 22px;text-align:center;border:1px solid #d9ad45;border-radius:22px;background:radial-gradient(ellipse at top,#73531b 0,#211b18 58%,#111827 100%);box-shadow:0 12px 38px #0005}.newyear .eyebrow{color:#f6d77a}.newyear h2{color:#ffe7a0;font-size:clamp(1.8rem,5vw,2.8rem);margin:8px 0}.newyear p{color:#f3dfb0}.gold-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}.gold-btn{display:inline-block;padding:10px 17px;border-radius:999px;border:1px solid #f2d477;background:linear-gradient(135deg,#ffe9a6,#c58a20);color:#241707;font-weight:800;text-decoration:none}.gold-btn.secondary{background:transparent;color:#ffe7a0}.gold-keyboard{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}.gold-keyboard a{border:1px solid #c99d3b;border-radius:10px;padding:8px 13px;color:#ffe7a0;text-decoration:none;background:#3a2b16;font-weight:700;font-size:.9rem}.gold-keyboard a:hover{background:#5a411b}@media(max-width:560px){.wrap{width:94%}.hero{min-height:calc(100svh - 120px)}section{min-height:calc(100svh - 110px);padding:28px 0}.nav{flex-wrap:wrap;padding:10px 0}.brand img{width:170px;max-width:48vw;max-height:52px}nav{order:3;width:100%;justify-content:space-between;gap:12px}.hero{min-height:60vh;padding:58px 0}.lang{margin-left:auto}}
+
+/* Compact one-screen layout */
+body{line-height:1.18}
+.wrap{width:98%;max-width:1600px}
+header .nav{min-height:42px;gap:5px}
+.brand img{width:125px;max-height:36px}
+nav{gap:8px}nav a{font-size:10px}
+.lang{font-size:10px;padding:5px 8px}
+main.wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:stretch;padding:6px 0}
+main.wrap>section{min-width:0;min-height:0;height:auto;padding:8px;margin:0;display:block;border:1px solid #293b59;border-radius:10px;background:#101a2e}
+.hero{max-width:none;padding:9px}
+.eyebrow{font-size:8px;letter-spacing:1px}
+h1{font-size:clamp(14px,2.2vw,24px);line-height:1.08;margin:5px 0}
+h2{font-size:14px;line-height:1.1;margin:3px 0 5px}
+p,.hero p,.section-intro{font-size:9px;line-height:1.2;margin:4px 0}
+.actions,.quick-nav,.gold-actions,.gold-keyboard{gap:4px;margin-top:6px}
+.btn,.gold-btn,.quick-nav a,.gold-keyboard a{font-size:9px;padding:5px 8px}
+.quick-nav a{border-radius:7px}
+.newyear{padding:8px;margin:0}
+.newyear h2{font-size:16px}
+.newyear p{font-size:9px}
+.about,.contact{padding:8px;border-radius:8px}
+.service-grid,.steps,.samples{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:6px}
+.service,.step,.sample{padding:6px;border-radius:8px}
+.service .emoji,.sample .emoji{font-size:14px}
+.service h3,.step h3,.sample h3{font-size:10px;line-height:1.1;margin:3px 0}
+.service p,.step p,.sample p{font-size:8px;line-height:1.15;margin:2px 0}
+.step-number{font-size:8px}
+.mini-cta{margin-top:6px}
+.contact-row{gap:5px}
+footer{padding:5px 0;margin-top:0;font-size:8px}
+@media(max-width:560px){
+ .wrap{width:98%}
+ header .nav{min-height:38px;flex-wrap:nowrap}
+ .brand img{width:92px;max-width:24vw;max-height:30px}
+ nav{order:0;width:auto;gap:5px;justify-content:flex-end}
+ nav a{font-size:8px}
+ .lang{margin-left:0;font-size:8px;padding:4px 5px}
+ main.wrap{gap:4px;padding:4px 0}
+ main.wrap>section{padding:6px}
+ .hero{padding:6px}
+ .quick-nav a{font-size:8px;padding:4px 5px}
+ .service-grid,.steps,.samples{gap:4px}
+ .service,.step,.sample{padding:5px}
+ .contact-row{display:block}
+}
+@media(max-width:360px){nav a{font-size:7px}.brand img{width:78px}h1{font-size:13px}}
+
 </style>
 </head>
 <body>
