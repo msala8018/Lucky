@@ -135,7 +135,7 @@ app.post("/telegram-webhook", async (req, res) => {
       if (choice === "new_year") {
         await sendText(
           chatId,
-          "🎆✨ መልካም አዲስ ዓመት 2027! ✨🎆\\n\\nይህ አዲስ ዓመት የደስታ፣ የጤና፣ የሰላም፣ የወርቃማ እድሎችና የስኬት ዓመት ይሁንላችሁ።\\n\\n💛 Lucky AI Bot ከእናንተ ጋር ነው! Happy New Year 2027! 🥂",
+          "🎆✨ HAPPY NEW YEAR 2027! ✨🎆\\n\\nWishing you and your family a year filled with happiness, good health, peace, golden opportunities, and great success.\\n\\n💛 Thank you for being with Lucky AI Bot. May 2027 be your best year yet! 🥂",
           MENU
         );
         return;
