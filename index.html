@@ -54,7 +54,7 @@ button,.btn{border:0;border-radius:999px;padding:11px 18px;background:var(--acce
 h1{font-size:clamp(2.35rem,7vw,4.4rem);line-height:1.08;margin:16px 0}
 p{color:var(--muted);margin:10px 0}.hero p{font-size:1.08rem;max-width:650px}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.quick-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.quick-nav a{display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;border:1px solid #53627f;border-radius:999px;color:var(--text);text-decoration:none;font-size:.9rem;font-weight:700;background:#131e35}.quick-nav a:hover{border-color:var(--accent);color:var(--accent)}.outline{background:transparent;border:1px solid #53627f;color:var(--text)}
-section{padding:65px 0;scroll-margin-top:80px}h2{font-size:clamp(1.8rem,4vw,2.4rem);margin:0 0 12px}
+section{padding:65px 0;scroll-margin-top:80px}h2{font-size:clamp(1.8rem,4vw,2.4rem);margin:0 0 12px}.service-grid,.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px}.service,.step{background:linear-gradient(145deg,#192743,#111a2e);border:1px solid #2b3b5b;border-radius:18px;padding:22px}.service .emoji{font-size:1.8rem}.service h3,.step h3{margin:8px 0 5px}.step-number{color:var(--accent);font-weight:800;font-size:.85rem;letter-spacing:1px}.section-intro{max-width:720px}.mini-cta{margin-top:24px}
 .about,.contact{background:linear-gradient(145deg,#192743,#111a2e);border:1px solid #2b3b5b;border-radius:22px;padding:clamp(24px,5vw,42px)}
 .about p,.contact p{max-width:720px}
 .contact-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -68,6 +68,7 @@ footer{padding:28px 0;color:#8998b5;font-size:.9rem;border-top:1px solid #26334d
 <nav aria-label="Main navigation">
 <a href="#home" data-en="Home" data-am="መነሻ">Home</a>
 <a href="#about" data-en="About Us" data-am="ስለ እኛ">About Us</a>
+<a href="#services" data-en="Services" data-am="አገልግሎቶች">Services</a>
 <a href="#mini-sites" data-en="Mini Websites" data-am="ሚኒ ድረ-ገጾች">Mini Websites</a>
 <a href="#contact" data-en="Contact" data-am="አግኙን">Contact</a>
 </nav>
@@ -86,6 +87,27 @@ footer{padding:28px 0;color:#8998b5;font-size:.9rem;border-top:1px solid #26334d
 <h2 data-en="About Lucky Solution" data-am="ስለ Lucky Solution">About Lucky Solution</h2>
 <p data-en="Lucky Solution is focused on making digital ideas simple and useful. Our goal is to help people and businesses move forward with creativity, practical thinking and technology." data-am="Lucky Solution የዲጂታል ሀሳቦችን ቀላልና ጠቃሚ ለማድረግ የሚሰራ ነው። ግባችን ሰዎችንና ድርጅቶችን በፈጠራ፣ በተግባራዊ አስተሳሰብና በቴክኖሎጂ እንዲያድጉ መርዳት ነው።">Lucky Solution is focused on making digital ideas simple and useful. Our goal is to help people and businesses move forward with creativity, practical thinking and technology.</p>
 </div></section>
+<section id="services">
+<div class="eyebrow" data-en="WHAT WE DO" data-am="የምንሰራቸው አገልግሎቶች">WHAT WE DO</div>
+<h2 data-en="Services" data-am="አገልግሎቶች">Services</h2>
+<p class="section-intro" data-en="Practical website solutions to help your business or personal brand get online." data-am="ንግድዎን ወይም የግል ብራንድዎን በመስመር ላይ ለማቅረብ ተግባራዊ የድረ-ገጽ መፍትሄዎች።">Practical website solutions to help your business or personal brand get online.</p>
+<div class="service-grid">
+<article class="service"><div class="emoji">🌐</div><h3 data-en="Business Websites" data-am="የንግድ ድረ-ገጾች">Business Websites</h3><p data-en="Present your company, services and contact details professionally." data-am="ድርጅትዎን፣ አገልግሎቶችዎንና የመገኛ መረጃዎን በሙያዊ መንገድ ያቅርቡ።">Present your company, services and contact details professionally.</p></article>
+<article class="service"><div class="emoji">🛒</div><h3 data-en="Online Shop Websites" data-am="የመስመር ላይ ሱቆች">Online Shop Websites</h3><p data-en="Showcase products and make it easier for customers to enquire." data-am="ምርቶችዎን ያሳዩና ደንበኞች ጥያቄ እንዲያቀርቡ ያቀልሉ።">Showcase products and make it easier for customers to enquire.</p></article>
+<article class="service"><div class="emoji">🍽️</div><h3 data-en="Restaurant & Hotel Websites" data-am="የምግብ ቤትና ሆቴል ድረ-ገጾች">Restaurant & Hotel Websites</h3><p data-en="Display menus, rooms, facilities and booking contact information." data-am="ሜኑዎችን፣ ክፍሎችን፣ አገልግሎቶችንና የቦታ ማስያዣ መረጃን ያሳዩ።">Display menus, rooms, facilities and booking contact information.</p></article>
+<article class="service"><div class="emoji">👤</div><h3 data-en="Personal Portfolios" data-am="የግል ፖርትፎሊዮ">Personal Portfolios</h3><p data-en="Highlight your skills, experience and selected work." data-am="ችሎታዎን፣ ልምድዎንና የመረጧቸውን ስራዎች ያቅርቡ።">Highlight your skills, experience and selected work.</p></article>
+</div>
+<div class="mini-cta"><a class="btn" href="https://wa.me/251914455331?text=Hello%20Lucky%20Solution%2C%20I%20would%20like%20to%20ask%20about%20your%20website%20services." target="_blank" rel="noopener" data-en="Ask About Our Services" data-am="ስለ አገልግሎቶች ይጠይቁ">Ask About Our Services</a></div>
+</section>
+<section id="process">
+<div class="eyebrow" data-en="HOW IT WORKS" data-am="እንዴት እንሰራለን">HOW IT WORKS</div>
+<h2 data-en="A Simple Process" data-am="ቀላል የስራ ሂደት">A Simple Process</h2>
+<div class="steps">
+<article class="step"><div class="step-number">STEP 01</div><h3 data-en="Tell Us Your Idea" data-am="ሀሳብዎን ይንገሩን">Tell Us Your Idea</h3><p data-en="Share what your website should do and who it is for." data-am="ድረ-ገጹ ምን ማድረግ እንዳለበትና ለማን እንደሆነ ያብራሩ።">Share what your website should do and who it is for.</p></article>
+<article class="step"><div class="step-number">STEP 02</div><h3 data-en="Plan & Create" data-am="እቅድ እና ዝግጅት">Plan & Create</h3><p data-en="We discuss the layout, content and next steps with you." data-am="የገጹን አቀማመጥ፣ ይዘትና ቀጣይ እርምጃዎች ከእርስዎ ጋር እንወያያለን።">We discuss the layout, content and next steps with you.</p></article>
+<article class="step"><div class="step-number">STEP 03</div><h3 data-en="Review & Launch" data-am="ገምግመን እናስጀምራለን">Review & Launch</h3><p data-en="Review the website together and prepare it for launch." data-am="ድረ-ገጹን በጋራ ገምግመን ለማስጀመር እናዘጋጃለን።">Review the website together and prepare it for launch.</p></article>
+</div>
+</section>
 <section id="mini-sites">
 <div class="eyebrow" data-en="WEBSITE IDEAS" data-am="የድረ-ገጽ ሀሳቦች">WEBSITE IDEAS</div>
 <h2 data-en="Mini Websites" data-am="ሚኒ ድረ-ገጾች">Mini Websites</h2>
